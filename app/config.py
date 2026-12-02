@@ -15,8 +15,8 @@ def _int(name: str, default: int) -> int:
 
 
 ANTHROPIC_API_KEY = _env("ANTHROPIC_API_KEY")
-ANTHROPIC_MODEL = _env("ANTHROPIC_MODEL", "claude-sonnet-4-5")
-ANTHROPIC_MODEL_LIGHT = _env("ANTHROPIC_MODEL_LIGHT", "claude-haiku-4-5")  # допоміжні кроки: сиди, факти, аудит, Title
+ANTHROPIC_MODEL = _env("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+ANTHROPIC_MODEL_LIGHT = _env("ANTHROPIC_MODEL_LIGHT", "claude-haiku-5-5")  # допоміжні кроки: сиди, факти, аудит, Title
 SERPER_API_KEY = _env("SERPER_API_KEY")
 APP_PASSWORD = _env("APP_PASSWORD")
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
