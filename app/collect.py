@@ -222,12 +222,15 @@ def semantics_xlsx(results: list[dict], path):
     wb.save(path)
 
 
+LAST_ERRORS: list[str] = []
+
 async def run(entries: list[str], langs: list[str], project: dict, log) -> list[dict]:
     out = []
     for e in entries:
         try:
             out.append(await collect_one(e, langs, project, lambda m, e=e: log(f"[{e[:40]}] {m}")))
         except Exception as ex:  # noqa: BLE001
+            LAST_ERRORS.append(str(ex))
             log(f"[{e[:40]}] ПОМИЛКА: {ex}")
     return out
 

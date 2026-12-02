@@ -316,6 +316,7 @@ async def run_semantics_job(jid: str):
     entries, langs, project = params["entries"], params["langs"], params.get("project", {})
     outdir = config.DATA_DIR / "jobs" / jid
     outdir.mkdir(parents=True, exist_ok=True)
+    collect.LAST_ERRORS.clear()
     db.update(jid, status="running", progress=0.03)
     db.log(jid, f"Збір семантики: {len(entries)} послуг/сторінок, мови: {', '.join(l.upper() for l in langs)}")
     results = []
@@ -323,7 +324,8 @@ async def run_semantics_job(jid: str):
         results += await collect.run([e], langs, project, lambda m: db.log(jid, m))
         db.update(jid, progress=round(0.05 + 0.9 * (i + 1) / len(entries), 3))
     if not results:
-        db.update(jid, status="error", progress=1.0, error="Не вдалося зібрати семантику")
+        why = "; ".join(dict.fromkeys(collect.LAST_ERRORS))[:300] or "див. журнал"
+        db.update(jid, status="error", progress=1.0, error=f"Не вдалося зібрати семантику: {why}")
         return
     (outdir / "semantics.json").write_text(collect.dumps(results), encoding="utf-8")
     fn = "Semantics.xlsx"
