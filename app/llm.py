@@ -74,12 +74,13 @@ def call_tool(system: str, prompt, tool: dict, max_tokens: int = 20000, check=No
               step: str = "", cache: bool = False) -> dict:
     """Виклик Claude з примусовим інструментом; повертає його input."""
     model = model or config.ANTHROPIC_MODEL
+    system = (system or "") + f"\n\nЗАВЖДИ віддавай відповідь ВИКЛЮЧНО через виклик інструмента `{tool['name']}` — без звичайного тексту."
     last = None
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             with _client().messages.stream(
                 model=model, max_tokens=max_tokens, system=_system(system, cache), tools=[tool],
-                tool_choice={"type": "tool", "name": tool["name"]},
+                tool_choice={"type": "auto"},
                 messages=[{"role": "user", "content": _content(prompt, cache)}],
             ) as stream:
                 msg = stream.get_final_message()
