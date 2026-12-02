@@ -155,7 +155,7 @@ def call_text(system: str, prompt, max_tokens: int = 16000, model: str | None = 
             if msg.stop_reason == "max_tokens":
                 if on_truncate == "partial":
                     return text.strip()
-                if on_truncate == "continue" and conts < 2:
+                if on_truncate == "continue" and conts < 4:
                     conts += 1
                     messages = [messages[0], {"role": "assistant", "content": text.rstrip()}]
                     continue

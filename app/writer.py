@@ -708,7 +708,7 @@ async def write_text(tz: dict, lang: str, project: dict, research: dict | None, 
     else:
         log(f"{lang.upper()}: Claude пише текст")
         md = _clean_md(await asyncio.to_thread(
-            llm.call_text, system, [(brief, True), "Напиши текст сторінки."], 32000, step="тексти: автор"))
+            llm.call_text, system, [(brief, True), "Напиши текст сторінки."], 48000, step="тексти: автор"))
 
     async def edit(report: str, label: str):
         try:
