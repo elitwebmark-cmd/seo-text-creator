@@ -157,7 +157,10 @@ def call_text(system: str, prompt, max_tokens: int = 16000, model: str | None = 
                     return text.strip()
                 if on_truncate == "continue" and conts < 4:
                     conts += 1
-                    messages = [messages[0], {"role": "assistant", "content": text.rstrip()}]
+                    # 5.x-моделі вимагають, щоб розмова закінчувалась user-повідомленням:
+                    # даємо напрацьоване як assistant + явну вказівку продовжити
+                    messages = [messages[0], {"role": "assistant", "content": text.rstrip()},
+                                {"role": "user", "content": "Продовжуй рівно з місця обриву — без повторів уже написаного і без вступних фраз."}]
                     continue
                 raise RuntimeError(f"Відповідь Claude обрізано лімітом токенів (крок: {step or 'текст'})")
             text = text.strip()
